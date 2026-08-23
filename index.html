@@ -229,7 +229,9 @@ a{color:var(--cyan);}
   border-radius:var(--radius-sm);
   overflow:hidden;
   aspect-ratio:4/5;
-  background:var(--panel-2);
+  background:
+    radial-gradient(ellipse at center, rgba(77,238,234,0.05), transparent 70%),
+    var(--panel-2);
   border:1px solid var(--line);
 }
 .gallery-caption{
@@ -242,14 +244,15 @@ a{color:var(--cyan);}
   color:var(--frost);
   background:linear-gradient(0deg, rgba(6,10,20,0.85), transparent);
   pointer-events:none;
+  z-index:1;
 }
 .gallery-item img{
-  width:100%;height:100%;object-fit:cover;
+  width:100%;height:100%;object-fit:contain;
   display:block;
   filter:saturate(1.05) contrast(1.02);
   transition:transform .5s ease;
 }
-.gallery-item:hover img{transform:scale(1.06);}
+.gallery-item:hover img{transform:scale(1.03);}
 .gallery-item::after{
   content:"";
   position:absolute;inset:0;
